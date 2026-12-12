@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNC//BREAK — 2 Mazes, 1 Keypress</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="masthead">
+    <div>
+      <h1>SYNC<span class="slash">//</span>BREAK</h1>
+      <p class="tagline">2 MAZES &middot; 1 KEYPRESS &middot; 12 ROOMS &middot; 3 TOOLS &middot; PAR TIMER</p>
+    </div>
+    <div id="hud" aria-label="Run status">
+      <div class="stat"><label>TIME</label><strong id="hud-time">00:00</strong></div>
+      <div class="stat"><label>MOVES</label><strong id="hud-moves">0</strong></div>
+      <div class="stat"><label>PAR</label><strong id="hud-par">0</strong></div>
+      <div class="stat"><label>ROOM</label><strong id="hud-room">1/12</strong></div>
+      <div class="stat"><label>MAP FILLED</label><strong id="hud-map">0%</strong></div>
+    </div>
+  </header>
+  <section id="stage-wrap">
+    <canvas id="stage" width="1180" height="620"></canvas>
+    <div id="banner" hidden>
+      <h2 id="banner-title">ROOM CLEAR</h2>
+      <p id="banner-line"></p>
+      <button id="banner-next" type="button">NEXT ROOM &#9654;</button>
+    </div>
+  </section>
+  <nav id="room-strip" aria-label="Rooms"></nav>
+  <footer id="controls">
+    <div class="pad" aria-label="Move pad">
+      <button type="button" data-dir="0,-1" class="pad-up">&#9650;</button>
+      <button type="button" data-dir="-1,0" class="pad-left">&#9664;</button>
+      <button type="button" data-dir="1,0" class="pad-right">&#9654;</button>
+      <button type="button" data-dir="0,1" class="pad-down">&#9660;</button>
+    </div>
+    <div class="tools">
+      <button type="button" id="btn-phase">PHASE <span id="phase-count">0</span></button>
+      <button type="button" id="btn-undo">UNDO (Z)</button>
+      <button type="button" id="btn-restart">RESTART (R)</button>
+      <button type="button" id="btn-sound">SOUND ON</button>
+    </div>
+    <p class="howto">Arrows / WASD move <b>both</b> runners. Walls stop each runner on its own &mdash;
+      use a wall to desync them. Land <b>both</b> on the green exits together.
+      Gold key opens its gate, violet pad swaps runners, cracked tiles collapse behind you,
+      SPACE spends a phase charge to step through one wall.</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
